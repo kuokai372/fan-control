@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eff5f1" />
+    <title>F3 夾扇控制</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div class="brand-mark">✳</div>
+        <div>
+          <p class="eyebrow">ESP32 LOCAL CONTROL</p>
+          <h1>F3 夾扇</h1>
+        </div>
+        <span class="connection" id="connection">連線中</span>
+      </header>
+
+      <section class="status-card">
+        <div class="fan" aria-hidden="true"><span>✳</span></div>
+        <p class="status-title" id="statusTitle">正在連接控制器</p>
+        <p class="status-note" id="statusNote">請確認 ESP32 與手機連上同一個 Wi-Fi。</p>
+      </section>
+
+      <section class="controls" aria-label="風扇按鍵控制">
+        <button class="control power" data-button="power" type="button">
+          <span class="icon">⏻</span><span>電源</span>
+        </button>
+        <div class="speed-control">
+          <button class="control" data-button="speedDown" type="button" aria-label="降低風速">
+            <span class="icon">−</span><span>風速降低</span>
+          </button>
+          <div class="speed-label"><strong>風速</strong><small>按一下調整一級</small></div>
+          <button class="control" data-button="speedUp" type="button" aria-label="提高風速">
+            <span class="icon">＋</span><span>風速提高</span>
+          </button>
+        </div>
+        <button class="control" data-button="swing" type="button">
+          <span class="icon">↔</span><span>擺頭</span>
+        </button>
+        <button class="control" data-button="timer" type="button">
+          <span class="icon">◷</span><span>定時</span>
+        </button>
+        <button class="control" data-button="light" type="button">
+          <span class="icon">☼</span><span>燈光</span>
+        </button>
+      </section>
+
+      <p class="footnote">
+        按鈕會模擬風扇原廠按鍵。網頁無法讀取風扇目前狀態，請以風扇面板顯示為準。
+      </p>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
