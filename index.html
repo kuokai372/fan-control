@@ -18,9 +18,9 @@
         </a>
 
         <nav class="nav-tabs" aria-label="主要導覽">
-          <button class="nav-tab active" type="button">控制</button>
-          <button class="nav-tab" type="button">排程</button>
-          <button class="nav-tab" type="button">裝置</button>
+          <button class="nav-tab active" type="button" data-view="control">控制</button>
+          <button class="nav-tab" type="button" data-view="schedule">排程</button>
+          <button class="nav-tab" type="button" data-view="devices">裝置</button>
         </nav>
 
         <div class="header-actions">
@@ -133,6 +133,58 @@
             </button>
           </div>
         </section>
+      </section>
+
+      <section class="view-panel" id="scheduleView" hidden>
+        <div class="view-heading">
+          <div>
+            <p class="eyebrow">自動化</p>
+            <h2>排程</h2>
+          </div>
+          <button class="primary-button" id="addScheduleButton" type="button">＋ 新增排程</button>
+        </div>
+        <form class="schedule-form" id="scheduleForm" hidden>
+          <label>名稱<input id="scheduleName" type="text" value="客廳定時" required /></label>
+          <label>時間<input id="scheduleTime" type="time" value="22:30" required /></label>
+          <label>動作
+            <select id="scheduleAction">
+              <option value="開啟風扇">開啟風扇</option>
+              <option value="關閉風扇">關閉風扇</option>
+              <option value="切換睡眠模式">切換睡眠模式</option>
+            </select>
+          </label>
+          <div class="form-actions">
+            <button class="secondary-button" id="cancelScheduleButton" type="button">取消</button>
+            <button class="primary-button" type="submit">儲存排程</button>
+          </div>
+        </form>
+        <div class="schedule-list" id="scheduleList"></div>
+      </section>
+
+      <section class="view-panel" id="devicesView" hidden>
+        <div class="view-heading">
+          <div>
+            <p class="eyebrow">我的家</p>
+            <h2>裝置</h2>
+          </div>
+          <button class="primary-button" id="addDeviceButton" type="button">＋ 新增裝置</button>
+        </div>
+        <form class="device-form" id="deviceForm" hidden>
+          <label>裝置名稱<input id="deviceName" type="text" value="臥室循環扇" required /></label>
+          <label>位置
+            <select id="deviceRoom">
+              <option>客廳</option>
+              <option>臥室</option>
+              <option>書房</option>
+              <option>餐廳</option>
+            </select>
+          </label>
+          <div class="form-actions">
+            <button class="secondary-button" id="cancelDeviceButton" type="button">取消</button>
+            <button class="primary-button" type="submit">新增裝置</button>
+          </div>
+        </form>
+        <div class="device-list" id="deviceList"></div>
       </section>
     </main>
 
