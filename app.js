@@ -96,6 +96,16 @@ const deviceDefaults = [
 let schedules = JSON.parse(localStorage.getItem("airflow-schedules") || "null") || scheduleDefaults;
 let devices = JSON.parse(localStorage.getItem("airflow-devices") || "null") || deviceDefaults;
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
+}
+
 function saveSchedules() {
   localStorage.setItem("airflow-schedules", JSON.stringify(schedules));
 }
@@ -107,8 +117,8 @@ function saveDevices() {
 function renderSchedules() {
   scheduleList.innerHTML = schedules.length ? schedules.map((item) => `
     <article class="schedule-item">
-      <time class="schedule-time">${item.time}</time>
-      <div class="schedule-info"><strong>${item.name}</strong><small>${item.action}</small></div>
+      <time class="schedule-time">${escapeHtml(item.time)}</time>
+      <div class="schedule-info"><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.action)}</small></div>
       <button class="mini-switch schedule-toggle ${item.enabled ? "active" : ""}" type="button" data-id="${item.id}" aria-label="${item.enabled ? "停用" : "啟用"}排程">
         <span></span>
       </button>
@@ -121,7 +131,7 @@ function renderDevices() {
   deviceList.innerHTML = devices.map((item) => `
     <article class="device-item ${item.active ? "active" : ""}" data-id="${item.id}">
       <div class="device-avatar">${item.active ? "↻" : "○"}</div>
-      <div class="device-info"><strong>${item.name}</strong><small>${item.room} · ${item.active ? "目前使用中" : "離線"}</small></div>
+      <div class="device-info"><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.room)} · ${item.active ? "目前使用中" : "離線"}</small></div>
       ${devices.length > 1 ? `<button class="remove-button device-remove" type="button" data-id="${item.id}" aria-label="移除裝置">×</button>` : `<span class="running-badge">${item.active ? "使用中" : "在線"}</span>`}
     </article>
   `).join("");
