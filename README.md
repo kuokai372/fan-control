@@ -1,2 +1,5 @@
-# fan-control
-Responsive web-based smart fan control interface
+# 風扇控制
+網頁智慧風扇控制介面
+
+# 說明
+使用網頁APP進行風扇控制，ESP-32+DHT11負責判讀及讀取溫度
